@@ -238,6 +238,7 @@ tarball: https://github.com/822515939/dsh-webdav-backup/releases/download/v1.0.0
 | [metadata.json](metadata.json) | 机器可读完整元数据、兼容性、数据流、验证结果与发布阻塞项 |
 | [market-entry.yml](market-entry.yml) | 待提交至 `awesome-dsh-plugin` 的最终条目 |
 | [PR_BODY.md](PR_BODY.md) | 可直接粘贴到 PR 的正文模板 |
+| [RELEASE_NOTES.md](RELEASE_NOTES.md) | `v1.0.0` GitHub Release 说明 |
 | [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) | 负责人完成真实发布/投稿的逐项清单 |
 | [release/dsh-webdav-backup-1.0.0.tgz](release/dsh-webdav-backup-1.0.0.tgz) | 已构建的发布包（390,438 字节） |
 | [release/SHA256SUMS](release/SHA256SUMS) | 发布包 SHA-256 |

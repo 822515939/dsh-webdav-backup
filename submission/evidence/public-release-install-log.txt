@@ -1,0 +1,13 @@
+﻿Progress: resolved 0, reused 0, downloaded 1, added 0
+Packages: +1
++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\30330\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1, reused 0, downloaded 1, added 1, done
+
+dependencies:
++ dsh-webdav-backup 1.0.0
+
+Done in 8.3s using pnpm v11.28.5
+

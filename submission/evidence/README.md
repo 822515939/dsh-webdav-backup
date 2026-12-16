@@ -54,6 +54,8 @@ dsh --profile packtest --host 127.0.0.1 --port 50323 --no-open
 
 原始输出：[fresh-tarball-install-verification.txt](fresh-tarball-install-verification.txt)。验证后已关闭该临时服务；未把测试档案加入用户配置。
 
+发布后的公开 Release 复查：[public-release-verification.txt](public-release-verification.txt) 记录 GitHub 附件下载为 390,438 字节且 SHA-256 与 Release 摘要一致；[public-release-install-log.txt](public-release-install-log.txt) 记录在全新 `release-check` 档案中直接从公开 Release URL 安装 `dsh-webdav-backup 1.0.0` 成功。
+
 ## 4. 截图生成环境
 
 - 在隔离的 `demo` DSH 档案中安装当前插件源码（symlink 到开发目录），通过新建的本地 DSH Web 实例启动于独立端口；

@@ -19,11 +19,8 @@
 
 - [x] 创建标签与 Release：<https://github.com/822515939/dsh-webdav-backup/releases/tag/v1.0.0>。
 - [x] 上传 Release 附件：`dsh-webdav-backup-1.0.0.tgz`、`SHA256SUMS`、`metadata.json`。
-- [ ] 下载公开 Release 附件并复核 SHA-256 与 fresh-profile 安装（如尚未在发布后复查）。
-- [ ] 用公开 Release URL 在全新档案安装一次并登记实际日志：
-  ```sh
-  dsh plugin --profile release-check add https://github.com/822515939/dsh-webdav-backup/releases/download/v1.0.0/dsh-webdav-backup-1.0.0.tgz
-  ```
+- [x] 下载公开 Release 附件并复核 SHA-256：390,438 字节，SHA-256 `12bec1dc20f22a439db59641aaf190d692a0f2a3002dcf6d0294ae2d89beb400` 与 Release 摘要一致；见 [evidence/public-release-verification.txt](evidence/public-release-verification.txt)。
+- [x] 用公开 Release URL 在全新 `release-check` 档案安装成功（`dsh-webdav-backup 1.0.0`，`repository` 正确）；见 [evidence/public-release-install-log.txt](evidence/public-release-install-log.txt)。
 
 ### npm（可选，尚未执行）
 

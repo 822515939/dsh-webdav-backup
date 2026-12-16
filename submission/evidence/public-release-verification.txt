@@ -1,0 +1,11 @@
+﻿Public Release verification
+Date: 2026-12-17 (Asia/Shanghai)
+URL: https://github.com/822515939/dsh-webdav-backup/releases/tag/v1.0.0
+Asset: https://github.com/822515939/dsh-webdav-backup/releases/download/v1.0.0/dsh-webdav-backup-1.0.0.tgz
+Downloaded bytes: 390438
+SHA-256: 12bec1dc20f22a439db59641aaf190d692a0f2a3002dcf6d0294ae2d89beb400
+Matches release asset digest: true
+Repo page: HTTP 200
+Raw icon: HTTP 200 (24143 bytes)
+Raw screenshots.json: HTTP 200
+Fresh profile release URL install: succeeded (dsh-webdav-backup 1.0.0, repository metadata correct)

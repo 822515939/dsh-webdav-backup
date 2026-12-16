@@ -1,6 +1,6 @@
 # 发布与投稿清单
 
-**当前状态**：GitHub 公开仓库与 `v1.0.0` Release 已上传；插件市场收录尚未提交，等待 `awesome-dsh-plugin` 的仓库年龄门槛（`2026-12-18T07:24:03+08:00` 之后可提交）。npm 未发布；dsh.so 在线扫描未运行。
+**当前状态**：GitHub 公开仓库与 `v1.0.0` Release 已上传；dsh.so 已提交待审（1 条回环 URL 字面量的 warning 误报，0 Critical；Declared/未验证，issue #1074）；`awesome-dsh-plugin` / dshmarket 收录 PR 尚未提交，等待仓库年龄门槛（`2026-12-18T07:24:03+08:00` 之后可提交）。npm 未发布。
 
 ## A. 公开仓库（已完成）
 
@@ -50,11 +50,13 @@
 - [ ] 验证错误路径：错误密码、远程明文 HTTP、离线 URL 给出可理解错误且不破坏已有配置。
 - [ ] 无真实账号、个人路径、令牌出现在市场截图中。
 
-## E. dsh.so 二次收录（推荐，尚未运行）
+## E. dsh.so 收录（已提交待审）
 
-- [ ] 打开 `https://www.dsh.so/zh/submit/`，输入 `https://github.com/822515939/dsh-webdav-backup` 或 npm 包名，执行真实检查/安全扫描。
-- [ ] 如出现对 `.credentials.yaml` 读取/外发、文件删除、配置写入的警告，用 [MARKET_SUBMISSION.md](MARKET_SUBMISSION.md) 第 7 节事实说明：凭据默认关闭、仅显式开启、只上传到用户自配 WebDAV；删除仅限当前档案超保留份数的远端备份；恢复需确认并先安全备份、失败回滚。
-- [ ] 通过后点击“提交到 dsh.so”，把实际扫描结论/issue 链接记录到仓库；未实际运行前 `officialMarketScanner.status` 保持 `not-run`。
+- [x] 打开 `https://www.dsh.so/zh/submit/`，输入 `https://github.com/822515939/dsh-webdav-backup`，完成在线检查。
+- [x] 格式校验与 `plugin.schema.json` 校验通过；安全扫描 16 个文件，**0 Critical、1 Warning**。唯一 warning 在 `lib/webdav.js:63`：解释性错误文案中含回环 `http://127.0.0.1` 字面量，被静态规则误判为“向裸 IP 发起 HTTP 请求”；实际对非回环主机强制 HTTPS。用 [evidence/dsh-so-scan-submission.txt](evidence/dsh-so-scan-submission.txt) 的审核说明解释。
+- [x] 点击“提交到 dsh.so”，HTTP 200：`{"ok":true,"number":1074,"url":"https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074"}`，UI 显示“✓ 提交成功”；截图 [evidence/dsh-so-submission-success.png](evidence/dsh-so-submission-success.png)。
+- [ ] 等待人工复核/索引更新；当前仅 Declared/未验证，未确认公开上架。若需要重新扫描，可考虑后续版本把错误文案中的回环 URL 字面量改写，消除假阳性后发布新版本。
+- [ ] 投稿队列 URL 本次直接访问返回 403，属私有/待审队列，不应写成公开 issue 已验证。
 
 ## F. 发布后维护
 

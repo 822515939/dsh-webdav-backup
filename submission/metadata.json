@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T07:26:00+08:00",
+  "generatedAt": "2026-12-17T07:38:00+08:00",
   "name": "dsh-webdav-backup",
   "displayName": {
     "zh": "WebDAV 备份与恢复",
@@ -354,8 +354,39 @@
       "recordedAt": "2026-12-17T07:01:42+08:00"
     },
     "officialMarketScanner": {
-      "status": "not-run",
-      "reason": "The public repository now exists at https://github.com/822515939/dsh-webdav-backup, but the dsh.so online scan/submission form has not been run yet."
+      "status": "completed-warning-submission-accepted-pending-review",
+      "site": "https://www.dsh.so/zh/submit/",
+      "verdict": "warning",
+      "critical": 0,
+      "warnings": 1,
+      "filesScanned": 16,
+      "formatValidation": "pass",
+      "schemaValidation": "pass",
+      "findings": [
+        {
+          "severity": "warning",
+          "file": "lib/webdav.js",
+          "line": 63,
+          "summary": "Heuristic flagged the literal loopback URL inside an explanatory error message as a request to a bare IP over HTTP.",
+          "assessment": "False positive for a network request: the code rejects non-loopback HTTP and the literal is part of the explanatory error string listing the loopback exception. Outbound HTTP is only allowed when the user explicitly configures localhost/127.0.0.1/[::1]."
+        }
+      ],
+      "submission": {
+        "accepted": true,
+        "httpStatus": 200,
+        "backendId": "d2cc2da6ec2affa28a1ae61a420c01ce",
+        "queueUrl": "https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074",
+        "issueNumber": 1074,
+        "storage": "neon",
+        "uiStatus": "✓ 提交成功",
+        "listingStatus": "pending-review-declared-only",
+        "publiclyVerifiedListed": false
+      },
+      "evidence": [
+        "evidence/dsh-so-scan-submission.txt",
+        "evidence/dsh-so-scan-page.txt",
+        "evidence/dsh-so-submission-success.png"
+      ]
     }
   },
   "market": {
@@ -364,7 +395,7 @@
     "entryPath": "data/plugins/822515939__dsh-webdav-backup.yml",
     "entryTemplate": "submission/market-entry.yml",
     "category": "dev",
-    "secondaryDiscovery": "dsh.so submission and GitHub dsh-plugin topic after public repository exists",
+    "secondaryDiscovery": "dsh.so submission accepted for review; GitHub dsh-plugin topic added",
     "status": "public-github-repo-ready-market-listing-not-submitted",
     "submitted": false,
     "repositoryUrl": "https://github.com/822515939/dsh-webdav-backup",
@@ -373,8 +404,18 @@
     "repositoryAgeEligibleAt": "2026-12-18T07:24:03+08:00",
     "blockers": [
       "No listing PR to awesome-dsh-plugin has been opened yet; its gate requires the repository to be at least one day old (eligible after 2026-12-18T07:24:03+08:00).",
-      "The dsh.so online scan/submission has not been run yet.",
+      "The dsh.so submission is queued for review (Declared/unverified; not yet confirmed listed).",
       "No npm package has been published yet; GitHub Release tarball is the install source for v1.0.0."
-    ]
+    ],
+    "dshSo": {
+      "status": "submitted-pending-review",
+      "entryId": "dsh-webdav-backup-822515939",
+      "responseUrl": "https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074",
+      "backendId": "d2cc2da6ec2affa28a1ae61a420c01ce",
+      "scanVerdict": "warning",
+      "critical": 0,
+      "warnings": 1,
+      "declaredOnly": true
+    }
   }
 }

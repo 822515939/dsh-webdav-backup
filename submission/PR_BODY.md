@@ -34,6 +34,8 @@ Tested on Windows 10 Pro 10.0.22000 x64 with DSH 0.3.0-rc.3 and the DSH-bundled 
 
 Full review dossier, machine-readable metadata, raw evidence and install/configuration notes are in the repository's `submission/` directory. The README contains complete installation, configuration, usage, backup scope, archive format, security and limitation documentation.
 
+An additional listing was submitted through dsh.so's submit page on 2026-12-17 and is pending review (0 Critical / 1 Warning, Declared/unverified; queue issue #1074). The single warning is a static-scanner false positive on the loopback URL literal inside an explanatory error message; remote endpoints are HTTPS-only.
+
 ### Submission checklist
 
 - [x] Public repository with MIT license and real working source: https://github.com/822515939/dsh-webdav-backup

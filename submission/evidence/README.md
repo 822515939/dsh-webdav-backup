@@ -69,6 +69,6 @@ dsh --profile packtest --host 127.0.0.1 --port 50323 --no-open
 
 - 公开 GitHub 仓库已创建并上传：<https://github.com/822515939/dsh-webdav-backup>（2026-12-17 07:24:03 Asia/Shanghai 创建）；版本制品见 <https://github.com/822515939/dsh-webdav-backup/releases/tag/v1.0.0>。
 - 未向 `awesome-dsh-plugin` 提 PR：其自动门槛要求待收录仓库创建满 1 天，本仓库在 `2026-12-18T07:24:03+08:00` 之后才满足；没有提前提交或伪造仓库年龄。
-- 未运行 `dsh.so` 在线安全扫描（尚未向该站提交公开仓库 URL；不声明“扫描通过”）；
+- 已运行 `dsh.so` 在线格式/安全扫描并提交：格式校验和 schema 校验通过；安全扫描 16 个文件，0 Critical、1 Warning、1 条待人工复核的假阳性（`lib/webdav.js:63` 的解释性错误文案含回环 URL 字面量）。HTTP 200 返回 `ok:true`、队列 issue #1074；UI 显示“✓ 提交成功”。条目为 Declared/待审核，未确认公开上架。原始记录见 [dsh-so-scan-submission.txt](dsh-so-scan-submission.txt)、[dsh-so-scan-page.txt](dsh-so-scan-page.txt) 与 [dsh-so-submission-success.png](dsh-so-submission-success.png)。
 - 未发布 npm：没有 npm 发布凭据；当前安装来源是 GitHub Release tarball；
 - 未对真实第三方 WebDAV 服务做最终发布互操作测试；真实数据冒烟与演示只用回环 Mock WebDAV。协议覆盖为 Basic Auth + PROPFIND/MKCOL/PUT/GET/DELETE，含成功与错误注入路径。

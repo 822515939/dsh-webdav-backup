@@ -6,23 +6,24 @@
 
 ## 0. 申请状态（请先阅读）
 
-**状态：已上传到 GitHub 公开仓库并发布 `v1.0.0` Release；尚未向插件市场提交收录 PR / Issue。**
+**状态：已上传到 GitHub 公开仓库并发布 `v1.0.0` Release；已向 dsh.so 提交收录并进入待审；尚未向 `awesome-dsh-plugin`（dshmarket 目录）提交收录 PR。**
 
 | 项目 | 地址 / 状态 |
 | --- | --- |
 | 公开 GitHub 仓库 | <https://github.com/822515939/dsh-webdav-backup>（PUBLIC；创建于 2026-12-17 07:24:03 Asia/Shanghai） |
 | 版本发布 | <https://github.com/822515939/dsh-webdav-backup/releases/tag/v1.0.0> |
 | 发布包 | [dsh-webdav-backup-1.0.0.tgz](release/dsh-webdav-backup-1.0.0.tgz)（390,438 字节；SHA-256 见 [SHA256SUMS](release/SHA256SUMS)） |
-| 市场收录 | 尚未提交；已准备 [market-entry.yml](market-entry.yml) 与 [PR_BODY.md](PR_BODY.md) |
+| dsh.so 收录 | **已提交、待审核**：2026-12-17 通过在线检查并点击提交；返回 `{"ok":true,"number":1074,"url":"https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074"}`；状态为 Declared/未验证，尚未确认公开上架。证据见 [dsh-so-scan-submission.txt](evidence/dsh-so-scan-submission.txt) 与 [提交成功截图](evidence/dsh-so-submission-success.png)。 |
+| dshmarket / awesome-dsh-plugin | 尚未提交 PR；已准备 [market-entry.yml](market-entry.yml) 与 [PR_BODY.md](PR_BODY.md)，等待仓库满 1 天 |
 
 `awesome-dsh-plugin` 的自动门槛要求待收录仓库创建满 **1 天**。本仓库创建于 `2026-12-17T07:24:03+08:00`，因此收录 PR 最早可在 `2026-12-18T07:24:03+08:00` 之后提交；提前提交会被自动检查以仓库年龄不足拒绝。届时按以下步骤完成真实收录：
 
 1. Fork `awesome-dsh-plugin`，只新增 `data/plugins/822515939__dsh-webdav-backup.yml`，内容使用 [market-entry.yml](market-entry.yml)（已是实际账号与固定 `v1.0.0` Release URL，无需再替换占位符）。
 2. 使用 [PR_BODY.md](PR_BODY.md) 作为 PR 正文；可先在实际 Release URL 上重新安装一次并确认。
-3. 可选：在 `https://www.dsh.so/zh/submit/` 粘贴仓库 URL 运行在线安全扫描并提交收录；当前尚未运行扫描，不声明“扫描通过”。
+3. dsh.so：已于 2026-12-17 提交并收到 `ok: true`（队列 issue #1074）。扫描结果 0 Critical / 1 Warning：`lib/webdav.js:63` 的错误说明文字包含回环 `http://127.0.0.1` 字面量，被静态启发式误判为“向裸 IP 发起 HTTP 请求”；实际代码只允许显式配置的本机回环 HTTP，远程 HTTP 一律拒绝。dsh.so 允许带 Warning 提交并进入人工复核；尚未确认上架，详见 [dsh-so-scan-submission.txt](evidence/dsh-so-scan-submission.txt)。
 4. npm 尚未发布：没有 npm 发布凭据；GitHub Release tarball 是本版本的实际安装来源。如后续发布 npm，请确认 registry 的 `latest` 指向 `1.0.0` 且 tarball 可下载。
 
-在这些市场步骤完成前，不应把本插件描述为“已上架”“已投稿”或“已通过市场审核”。
+在 dshmarket / awesome-dsh-plugin 收录 PR 合并并同步前，不应把本插件描述为“已上架 dshmarket”或“已通过市场审核”；dsh.so 仅可表述为“已提交、待审核（Declared/未验证）”。
 
 ## 1. 插件元数据
 
@@ -168,7 +169,7 @@ DSH Desktop 也可通过 **插件 → 添加插件** 输入包名或本地 tarba
 
 **自动测试覆盖清单**：tar.gz 往返（Windows 路径、Unicode、二进制、符号链接）、AES-256-GCM 加密与错误口令、路径/链接遍历拒绝、损坏归档拒绝、配置校验与明文 HTTP 拒绝、三次备份与保留策略、凭据默认排除与显式包含、插件关闭时插件列表排除、内部/外部链接处理、校验与确认门、完整恢复、仅恢复设置、安全备份、一次性令牌、加密备份全流程、恢复写入失败回滚、日志不含密钥、checksum 篡改、`.sha256` 缺失回退、损坏 sidecar 容错、WebDAV 507/409 注入错误、Host 路由与仅本机/跨站保护。
 
-**尚未验证/不作声明**：macOS、Linux 实机；DSH 范围外版本；本次发布验证未对真实第三方网盘做互操作测试（仅使用协议级 Mock WebDAV，且测试与演示使用回环 HTTP）；`dsh.so` 官方安全扫描尚未运行（公开仓库现已可用，但未向该站提交扫描）。English UI 的 Host 诊断消息/日志仍为中文，已在 README 限制中声明。
+**尚未验证/不作声明**：macOS、Linux 实机；DSH 范围外版本；本次发布验证未对真实第三方网盘做互操作测试（仅使用协议级 Mock WebDAV，且测试与演示使用回环 HTTP）；`dsh.so` 在线检查已完成并提交，但扫描为 0 Critical / 1 Warning（回环 URL 字面量的静态误报）、条目仅为 Declared/待审核，不能表述为“无发现”或“已通过审核”。English UI 的 Host 诊断消息/日志仍为中文，已在 README 限制中声明。
 
 ## 7. 安全与隐私审核要点
 
@@ -196,7 +197,7 @@ DSH Desktop 也可通过 **插件 → 添加插件** 输入包名或本地 tarba
 - 英文 UI 的 Host 侧诊断/警告/日志为中文。
 - 全局加密口令只有一个；更改口令不会自动重加密旧备份，旧备份仍需旧口令恢复。
 - 单顶层设置文件 ≤5 MiB，归档原始负载 ≤1 GiB、压缩包 ≤512 MiB。
-- 本次发布无 macOS/Linux、无真实商业 WebDAV 服务验证；未运行 dsh.so 官方扫描。
+- 本次发布无 macOS/Linux、无真实商业 WebDAV 服务验证；dsh.so 扫描 1 条 Warning（见第 0 节与证据说明），仅完成投稿、尚未审核上架。
 
 完整限制见 [README.md](../README.md#限制与已知行为)。
 
@@ -219,7 +220,7 @@ tarball: https://github.com/822515939/dsh-webdav-backup/releases/download/v1.0.0
 
 **PR 正文**：使用 [PR_BODY.md](PR_BODY.md)。仓库满 1 天后提交；提交后 PR 是“submitted / awaiting review”；只有合入后才可称“listed”，且需等目录同步后在 dshmarket 中实际看到。不要在任何文案中写“官方审核通过”或“已认证”。
 
-**dsh.so 二次收录（可选但推荐）**：仓库公开后访问 <https://www.dsh.so/zh/submit/>，粘贴仓库 URL 或 npm 包名，检查器会拉取源码并运行安全扫描；通过后点“提交到 dsh.so”。若出现凭据读取/外传类警告，用本文件第 7 节说明“凭据默认关闭、用户自配 WebDAV、仅显式开启才上传”供人工复核。当前没有运行该在线扫描，不作“扫描通过”的声明。
+**dsh.so 收录状态**：仓库公开后已访问 <https://www.dsh.so/zh/submit/>，粘贴仓库 URL 执行在线检查，并点击“提交到 dsh.so”。2026-12-17 收到 HTTP 200：`{"ok":true,"id":"d2cc2da6ec2affa28a1ae61a420c01ce","storage":"neon","url":"https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074","number":1074}`，界面显示“✓ 提交成功”，队列 issue 为 #1074。格式校验/schema 校验通过；安全扫描为 **warning**：16 个文件、**0 Critical、1 Warning**。唯一 Warning 是 `lib/webdav.js:63` 的说明文字包含回环 URL 字面量 `http://127.0.0.1`，被启发式规则当成“向裸 IP 发起 HTTP 请求”；该行只抛出 `invalid-config`，实际逻辑对任何非回环主机强制 HTTPS，只有用户显式填写的 localhost/127.0.0.1/[::1] 才允许 HTTP。dsh.so 允许带 Warning 提交并人工复核；稿件是 Declared/待审核，**不是审核通过或已上架**。原始记录见 [evidence/dsh-so-scan-submission.txt](evidence/dsh-so-scan-submission.txt)、[全页文本](evidence/dsh-so-scan-page.txt) 与 [提交成功截图](evidence/dsh-so-submission-success.png)。投稿队列 URL 在本次会话直接访问返回 403，未把它当作公开可验证页面。
 
 **GitHub Release 附件**：`dsh-webdav-backup-1.0.0.tgz`、`SHA256SUMS`、`metadata.json`。本包内不包含个人路径、真实凭据、令牌、演示之外的截图或数据库。
 
@@ -229,7 +230,7 @@ tarball: https://github.com/822515939/dsh-webdav-backup/releases/download/v1.0.0
 - **版权**：Copyright (c) 2026 dsh-webdav-backup contributors。
 - **许可证**：MIT，全文见 [LICENSE](../LICENSE)。
 - **原创与依赖**：插件实现为本项目原创，无第三方运行时依赖，不重打包他人插件；不含官方 DSH 源码副本。
-- **真实性声明**：本文件列出的测试、截图和 tarball 均在本机实际执行/生成；尚未执行的市场 PR、npm 发布、dsh.so 在线扫描与超过 1 天仓库年龄检查均明确标为未完成，绝不冒充“已通过审核”。
+- **真实性声明**：本文件列出的测试、截图和 tarball 均在本机实际执行/生成。GitHub 公开仓库上传、`v1.0.0` Release、公开附件下载校验与 Release URL 安装均已完成；dsh.so 已提交待审（1 Warning，Declared/未验证）；`awesome-dsh-plugin` 收录 PR 因仓库未满 1 天尚未提交；npm 尚未发布。绝不把待审或声明状态写成“已通过审核/已上架”。
 
 ## 11. 文件索引
 

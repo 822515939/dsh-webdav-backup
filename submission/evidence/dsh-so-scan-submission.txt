@@ -1,0 +1,12 @@
+﻿dsh.so online scan and submission transcript (2026-12-17, Asia/Shanghai)
+Repository: https://github.com/822515939/dsh-webdav-backup
+Submitted through: https://www.dsh.so/zh/submit/ (browser UI, zh-CN)
+Entry id: dsh-webdav-backup-822515939
+Format validation: PASS (public active repository, README found, MIT license recognized, dsh manifest and dsh.bundle declared, valid registry id)
+Security scan: warning; 0 Critical, 1 Warning; 16 files scanned
+Warning: lib/webdav.js:63 - heuristic flagged literal loopback HTTP URL in an explanatory error message as "向裸 IP 地址发起 HTTP 请求".
+Reviewer note: the code rejects every non-loopback HTTP URL; the only HTTP destinations accepted are explicitly configured localhost/127.0.0.1/[::1] loopback test/local services. The flagged literal appears in the error message enumerating the loopback exception; no outbound request is made by that line. Remote real endpoints require HTTPS.
+Schema: PASS (plugin.schema.json)
+Submission HTTP response: 200 {"ok":true,"id":"d2cc2da6ec2affa28a1ae61a420c01ce","storage":"neon","url":"https://github.com/ihuajiu/dsh-plugin-submissions/issues/1074","number":1074}
+UI status after submit: ✓ 提交成功
+Note: dsh.so says entries are Declared/unverified until independently tested; submit is queued for review, not an approval. The linked issue URL returned HTTP 403 in this session when probed, so do not claim it is publicly viewable.

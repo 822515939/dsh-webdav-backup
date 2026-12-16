@@ -1,0 +1,8 @@
+# dsh-webdav-backup bundle patch.
+# The WebDAV URL/account/password live in ~/.dsh/dsh-webdav-backup.json and are
+# edited from Settings → WebDAV backup; this row only enables the plugin.
+- insert:
+    - id: webdav-backup
+      name: dsh-webdav-backup
+      config:
+        enabled: true

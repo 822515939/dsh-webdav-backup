@@ -1,0 +1,67 @@
+{
+  "name": "dsh-webdav-backup",
+  "version": "1.0.0",
+  "description": "Back up and restore DeepSeek Harness settings, keybindings and installed plugins through your own WebDAV server, with versioned archives, AES-256-GCM encryption, pre-restore validation and explicit confirmation.",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/822515939/dsh-webdav-backup.git"
+  },
+  "homepage": "https://github.com/822515939/dsh-webdav-backup#readme",
+  "bugs": {
+    "url": "https://github.com/822515939/dsh-webdav-backup/issues"
+  },
+  "author": {
+    "name": "dsh-webdav-backup contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "webdav",
+    "backup",
+    "restore"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "screenshots.json"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node test/live-smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}

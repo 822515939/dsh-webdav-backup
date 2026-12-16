@@ -1,0 +1,102 @@
+﻿[
+  {
+    "id": "dsh-webdav-backup@1.0.0",
+    "name": "dsh-webdav-backup",
+    "version": "1.0.0",
+    "size": 390438,
+    "unpackedSize": 547892,
+    "shasum": "6dec23e69428d2661bd5b6f3063139b31a714d8d",
+    "integrity": "sha512-0bhUGKSfz5FxVICdTxpu7JtejEFGCzP0ZkHH/2BbbOeNslfJOrfBOj/t65ENtMTuhdY03hIrcsFtfuekEGXhcw==",
+    "filename": "dsh-webdav-backup-1.0.0.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1087,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 18988,
+        "mode": 420
+      },
+      {
+        "path": "assets/icon-256.png",
+        "size": 24143,
+        "mode": 420
+      },
+      {
+        "path": "client.js",
+        "size": 59627,
+        "mode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 290,
+        "mode": 420
+      },
+      {
+        "path": "docs/screenshots/01-configuration.png",
+        "size": 120067,
+        "mode": 420
+      },
+      {
+        "path": "docs/screenshots/02-backup-versions.png",
+        "size": 101633,
+        "mode": 420
+      },
+      {
+        "path": "docs/screenshots/03-restore-review.png",
+        "size": 108766,
+        "mode": 420
+      },
+      {
+        "path": "icon.svg",
+        "size": 394,
+        "mode": 420
+      },
+      {
+        "path": "lib/archive.js",
+        "size": 15461,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js",
+        "size": 8216,
+        "mode": 420
+      },
+      {
+        "path": "lib/service.js",
+        "size": 68399,
+        "mode": 420
+      },
+      {
+        "path": "lib/webdav.js",
+        "size": 15549,
+        "mode": 420
+      },
+      {
+        "path": "locale/en.json",
+        "size": 1817,
+        "mode": 420
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 1691,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1629,
+        "mode": 420
+      },
+      {
+        "path": "screenshots.json",
+        "size": 135,
+        "mode": 420
+      }
+    ],
+    "entryCount": 17,
+    "bundled": []
+  }
+]
+

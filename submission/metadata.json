@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-17T07:26:00+08:00",
+  "name": "dsh-webdav-backup",
+  "displayName": {
+    "zh": "WebDAV 备份与恢复",
+    "en": "WebDAV backup & restore"
+  },
+  "version": "1.0.0",
+  "releaseDate": "2026-12-17",
+  "summary": {
+    "zh": "通过自己的 WebDAV 服务器备份和恢复 DeepSeek Harness 的设置、快捷键与已安装插件，支持加密版本归档与恢复前校验。",
+    "en": "Back up and restore DeepSeek Harness settings, keybindings and installed plugins through your own WebDAV server, with encrypted versioned archives and validation before restore."
+  },
+  "description": {
+    "zh": "在「设置 → WebDAV 备份」中配置自己的 WebDAV 地址、Basic Auth 账号、远程目录和保留份数，可选用 AES-256-GCM 口令加密。点击「立即备份」将当前档案的 cordis 配置、DSH 顶层设置、桌面/浏览器快捷键以及可选的已安装插件文件打包上传；每次生成带时间戳的 .tar.gz 或 .tar.gz.enc、.sha256 与 .meta.json，并按保留策略清理旧版本。凭据与根级 JSON 配置默认不进入备份，只有显式勾选才包含。恢复前先校验远程校验和、解密并逐项验证清单，展示摘要，必须由用户勾选确认；确认后先创建本机安全备份，再写入设置并可选择替换插件文件，失败时自动回滚。",
+    "en": "Configure your own WebDAV URL, Basic Auth credentials, remote directory and retention count under Settings → WebDAV backup, optionally setting an AES-256-GCM passphrase. Back up now packages the active profile's cordis configuration, DSH top-level settings, Desktop/browser keybindings and optionally installed plugin files, then uploads a timestamped .tar.gz or .tar.gz.enc with .sha256 and .meta.json sidecars and prunes versions beyond the retention count. Credentials and root-level JSON configs are excluded by default and included only after explicit opt-in. Validate & restore… checks the remote checksum, decrypts when needed and verifies every manifest entry before showing a summary that requires explicit checkbox confirmation. A local pre-restore safety archive is created before settings and optional plugin files are replaced, with automatic rollback on write failure."
+  },
+  "category": "dev",
+  "categoryLabel": {
+    "zh": "开发与运行时",
+    "en": "Development & Runtime"
+  },
+  "tags": [
+    "backup",
+    "restore",
+    "webdav",
+    "configuration",
+    "disaster-recovery"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "webdav",
+    "backup",
+    "restore"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "dsh-webdav-backup contributors",
+    "packageJsonAuthor": {
+      "name": "dsh-webdav-backup contributors"
+    },
+    "contact": "https://github.com/822515939/dsh-webdav-backup/issues",
+    "personalNameOrEmailPublished": false
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/822515939/dsh-webdav-backup"
+  },
+  "homepage": "https://github.com/822515939/dsh-webdav-backup#readme",
+  "repositoryStatus": "公开 GitHub 仓库已创建并上传：https://github.com/822515939/dsh-webdav-backup；仓库创建时间为 2026-12-17T07:24:03+08:00。",
+  "entryPoint": {
+    "ui": {
+      "zh": "设置 → WebDAV 备份",
+      "en": "Settings → WebDAV backup"
+    },
+    "package": "dsh.bundle.patch = ./cordis.patch.yml",
+    "hostEntry": "lib/index.js",
+    "clientEntry": "client.js"
+  },
+  "features": [
+    {
+      "id": "connection",
+      "title": {
+        "zh": "连接配置与测试",
+        "en": "Connection configuration and test"
+      },
+      "detail": {
+        "zh": "WebDAV 地址、Basic Auth 账号/密码、远程目录、保留份数（1–100）与可选加密口令；测试连接不会创建远程目录；远程地址必须 HTTPS，仅回环地址允许 HTTP。",
+        "en": "WebDAV URL, Basic Auth account/password, remote directory, retention count (1–100) and optional passphrase; the connection test does not create the remote directory; remote endpoints require HTTPS, with loopback HTTP allowed."
+      }
+    },
+    {
+      "id": "versioned-backup",
+      "title": {
+        "zh": "版本化备份与保留策略",
+        "en": "Versioned backup and retention"
+      },
+      "detail": {
+        "zh": "生成 UTC 时间戳版本与 .sha256、.meta.json；首次备份自动逐级创建目录；上传后回读校验文件；保留策略只清理当前档案的旧版本及 sidecar；同一秒多次备份追加 -2、-3 后缀。",
+        "en": "Creates UTC-timestamped versions with .sha256 and .meta.json; creates remote directories on first backup; reads back the checksum sidecar after upload; retention prunes only this profile's old versions and sidecars; same-second backups get -2/-3 suffixes."
+      }
+    },
+    {
+      "id": "encryption",
+      "title": {
+        "zh": "可选 AES-256-GCM 加密",
+        "en": "Optional AES-256-GCM encryption"
+      },
+      "detail": {
+        "zh": "口令经 scrypt 派生密钥，归档以 .tar.gz.enc 保存；错误口令或密文被修改会认证失败。",
+        "en": "The passphrase derives a key via scrypt and archives are stored as .tar.gz.enc; a wrong passphrase or modified ciphertext fails authentication."
+      }
+    },
+    {
+      "id": "validation-gate",
+      "title": {
+        "zh": "先校验、再确认、后恢复",
+        "en": "Validate, confirm, then restore"
+      },
+      "detail": {
+        "zh": "核对远程 SHA-256，解密并逐项校验清单；展示恢复摘要；需要显式勾选确认；校验令牌 10 分钟有效、绑定当时的配置且只能使用一次；后端同样拒绝未确认请求。",
+        "en": "Verifies the remote SHA-256, decrypts and validates every manifest entry, shows a restore summary and requires explicit checkbox confirmation; the validation token lasts 10 minutes, is bound to the saved configuration and is single-use; the backend also rejects unconfirmed requests."
+      }
+    },
+    {
+      "id": "safety-rollback",
+      "title": {
+        "zh": "安全备份与失败回滚",
+        "en": "Safety backup and rollback"
+      },
+      "detail": {
+        "zh": "确认恢复前先在 ~/.dsh/webdav-backup/pre-restore/ 创建本机安全备份；写入设置或替换 node_modules 失败时自动回滚；可选择只恢复设置。",
+        "en": "Creates a local safety archive under ~/.dsh/webdav-backup/pre-restore/ before applying; rolls back settings and node_modules if writing fails; can restore settings only."
+      }
+    },
+    {
+      "id": "privacy",
+      "title": {
+        "zh": "凭据默认不备份",
+        "en": "Credentials excluded by default"
+      },
+      "detail": {
+        "zh": "新配置默认不包含 .credentials.yaml 与根级 JSON；只有显式开启才加入并提示加密。本插件的 WebDAV 配置、密码、加密口令和授权头不会进入备份或日志。",
+        "en": "New configurations exclude .credentials.yaml and root-level JSON by default; only explicit opt-in adds them. The WebDAV configuration, password, passphrase and Authorization headers never enter backups or logs."
+      }
+    },
+    {
+      "id": "observability",
+      "title": {
+        "zh": "本地操作日志与错误分类",
+        "en": "Local activity log and classified errors"
+      },
+      "detail": {
+        "zh": "日志以 JSON Lines 写入 ~/.dsh/webdav-backup/logs/operations.log，界面显示最近 80 条；区分 401/403、404、409/412/423、507、5xx、超时与网络错误。",
+        "en": "Logs are JSON Lines under ~/.dsh/webdav-backup/logs/operations.log and the UI shows the latest 80; errors distinguish 401/403, 404, 409/412/423, 507, 5xx, timeout and network failures."
+      }
+    },
+    {
+      "id": "no-dependencies",
+      "title": {
+        "zh": "零第三方运行时依赖",
+        "en": "No third-party runtime dependencies"
+      },
+      "detail": {
+        "zh": "仅使用 Node.js 内置模块与全局 fetch；无安装脚本、原生编译、遥测或自更新。",
+        "en": "Uses only Node.js built-ins and global fetch; no install scripts, native compilation, telemetry or self-update."
+      }
+    }
+  ],
+  "backupMechanism": {
+    "summary": {
+      "zh": "设置页通过同源、仅回环可访问的 Host API 调用 BackupService；后者构建 manifest、tar+gzip（可选 AES-256-GCM），由内置 WebDAV 客户端用 PROPFIND/MKCOL/PUT/GET/DELETE 完成上传、回读与保留清理。",
+      "en": "The settings page calls the same-origin loopback-only Host API, which runs BackupService: build a manifest, tar+gzip (optionally AES-256-GCM), then upload, read back and prune through the built-in WebDAV client using PROPFIND/MKCOL/PUT/GET/DELETE."
+    },
+    "webdavMethods": [
+      "PROPFIND",
+      "MKCOL",
+      "PUT",
+      "GET",
+      "DELETE"
+    ],
+    "authentication": "HTTP Basic",
+    "transport": "HTTPS required for non-loopback hosts",
+    "archiveFormat": "manifest.json + data/... in tar+gzip; optional AES-256-GCM (scrypt-derived key, random salt/IV, auth tag) container",
+    "sidecars": [
+      ".sha256",
+      ".meta.json"
+    ],
+    "retention": "1–100 versions, default 5; only this profile's matching version files and sidecars are pruned",
+    "backupScope": {
+      "always": [
+        "active profile cordis.patch.yml and cordis.yml",
+        "DSH home top-level YAML settings up to 5 MiB each",
+        "Desktop keybindings.json when present",
+        "browser localStorage keybindings when initiated from Settings"
+      ],
+      "optOutDefaults": {
+        "includePlugins": true,
+        "includeCredentials": false
+      },
+      "whenPluginsIncluded": [
+        "profile package.json, pnpm-workspace.yaml, pnpm-lock.yaml",
+        "profile node_modules files; external links dereferenced"
+      ],
+      "whenCredentialsIncluded": [
+        "DSH home .credentials.yaml",
+        "DSH home root-level JSON configs (may contain plugin tokens)"
+      ],
+      "excluded": [
+        "sessions/",
+        "storages/",
+        "logs",
+        "cache and .dsh-market",
+        "attachments",
+        "plugins-data/",
+        "webdav-backup/",
+        "own WebDAV config dsh-webdav-backup.json"
+      ]
+    },
+    "restoreSafety": [
+      "remote .sha256 verification",
+      "optional decryption and tar extraction in memory with path/link checks",
+      "manifest-only allowlist and per-file SHA-256/size/type verification",
+      "confirmation summary and explicit checkbox",
+      "10-minute single-use token bound to configuration fingerprint",
+      "local pre-restore safety archive",
+      "automatic rollback on write failure"
+    ]
+  },
+  "compatibility": {
+    "engines": {
+      "dsh": "^0.3.0-rc.2"
+    },
+    "verified": [
+      {
+        "dsh": "0.3.0-rc.3",
+        "os": "Microsoft Windows 10 Pro 10.0.22000 x64",
+        "nodeBundledByDSH": "24.22.3",
+        "nodeTestRunner": "24.22.0",
+        "method": "Runtime.getVersion, settings UI, core automated tests, real-payload smoke, fresh tarball installation"
+      }
+    ],
+    "notTested": [
+      "macOS",
+      "Linux",
+      "DSH versions outside the declared semver range",
+      "real third-party WebDAV providers during final release verification"
+    ],
+    "webdavRequirements": {
+      "auth": "Basic",
+      "methods": [
+        "PROPFIND",
+        "MKCOL",
+        "PUT",
+        "GET",
+        "DELETE"
+      ]
+    },
+    "runtimeDependencies": {}
+  },
+  "dataAndNetwork": {
+    "telemetry": false,
+    "analytics": false,
+    "advertising": false,
+    "thirdPartyEndpoints": [],
+    "userConfiguredEndpoint": "WebDAV URL entered by the user",
+    "uploadsRequireExplicitButton": true,
+    "scheduledOrAutomaticBackups": false,
+    "storesLocalSecrets": [
+      "~/.dsh/dsh-webdav-backup.json (WebDAV password and optional passphrase; never included in backups or logs)"
+    ],
+    "localDataLocations": [
+      "~/.dsh/dsh-webdav-backup.json",
+      "~/.dsh/webdav-backup/logs/operations.log",
+      "~/.dsh/webdav-backup/pre-restore/",
+      "~/.dsh/webdav-backup/tmp/"
+    ]
+  },
+  "package": {
+    "filename": "release/dsh-webdav-backup-1.0.0.tgz",
+    "sizeBytes": 390438,
+    "unpackedSizeBytes": 547892,
+    "private": false,
+    "sha256": "12bec1dc20f22a439db59641aaf190d692a0f2a3002dcf6d0294ae2d89beb400",
+    "npmIntegrity": "sha512-0bhUGKSfz5FxVICdTxpu7JtejEFGCzP0ZkHH/2BbbOeNslfJOrfBOj/t65ENtMTuhdY03hIrcsFtfuekEGXhcw==",
+    "dsh": {
+      "bundlePatch": "./cordis.patch.yml",
+      "clientPlatform": "web",
+      "clientExport": "./client.js"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/01-configuration.png",
+      "width": 1600,
+      "height": 900,
+      "caption": {
+        "zh": "设置 → WebDAV 备份：连接已保存，显示可选加密口令与默认关闭的凭据选项。",
+        "en": "Settings → WebDAV backup: saved connection, optional encryption passphrase and credentials opt-in (off by default)."
+      }
+    },
+    {
+      "path": "docs/screenshots/02-backup-versions.png",
+      "width": 1600,
+      "height": 900,
+      "caption": {
+        "zh": "备份成功后的版本列表、已加密标记、插件数量与本地操作日志。",
+        "en": "Version list after successful backups with encrypted badges, plugin count and the local activity log."
+      }
+    },
+    {
+      "path": "docs/screenshots/03-restore-review.png",
+      "width": 1600,
+      "height": 900,
+      "caption": {
+        "zh": "校验通过后的恢复前确认：摘要、校验时效、插件/凭据包含情况及未勾选时禁用的确认按钮。",
+        "en": "Post-validation confirmation: summary, validation expiry, plugin/credential inclusion and disabled restore button until explicitly confirmed."
+      }
+    }
+  ],
+  "icon": {
+    "svg": "icon.svg",
+    "storefrontRaster": "assets/icon-256.png"
+  },
+  "verification": {
+    "automatedTests": {
+      "command": "node --test test/*.test.mjs",
+      "passed": 11,
+      "failed": 0,
+      "durationMs": 2185.7557,
+      "evidence": "evidence/automated-tests.txt"
+    },
+    "liveSmoke": {
+      "command": "node test/live-smoke.mjs",
+      "validated": true,
+      "archiveMiB": 31.34,
+      "payloadMiB": 71.12,
+      "files": 3462,
+      "plugins": 12,
+      "includesCredentials": false,
+      "encrypted": true,
+      "warnings": [],
+      "elapsedMs": 20992,
+      "evidence": "evidence/live-smoke.json"
+    },
+    "freshTarballInstall": {
+      "profile": "packtest (fresh, --from-default-profile web)",
+      "source": "submission/release/dsh-webdav-backup-1.0.0.tgz",
+      "settingsNavFound": true,
+      "pluginVersion": "1.0.0",
+      "dshVersion": "0.3.0-rc.3",
+      "defaultIncludeCredentials": false,
+      "defaultIncludePlugins": true,
+      "plaintextRemoteHttpRejected": true,
+      "evidence": "evidence/fresh-tarball-install-verification.txt"
+    },
+    "uiScreenshots": {
+      "method": "Real DSH 0.3.0-rc.3 web UI in an isolated demo profile with the plugin linked from the final 1.0.0 source; loopback mock WebDAV server; demo-only credentials; no real user data",
+      "recordedAt": "2026-12-17T07:01:42+08:00"
+    },
+    "officialMarketScanner": {
+      "status": "not-run",
+      "reason": "The public repository now exists at https://github.com/822515939/dsh-webdav-backup, but the dsh.so online scan/submission form has not been run yet."
+    }
+  },
+  "market": {
+    "target": "dshmarket (in-app community marketplace backed by awesome-dsh-plugin)",
+    "listingRepository": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+    "entryPath": "data/plugins/822515939__dsh-webdav-backup.yml",
+    "entryTemplate": "submission/market-entry.yml",
+    "category": "dev",
+    "secondaryDiscovery": "dsh.so submission and GitHub dsh-plugin topic after public repository exists",
+    "status": "public-github-repo-ready-market-listing-not-submitted",
+    "submitted": false,
+    "repositoryUrl": "https://github.com/822515939/dsh-webdav-backup",
+    "releaseUrl": "https://github.com/822515939/dsh-webdav-backup/releases/tag/v1.0.0",
+    "repositoryCreatedAt": "2026-12-17T07:24:03+08:00",
+    "repositoryAgeEligibleAt": "2026-12-18T07:24:03+08:00",
+    "blockers": [
+      "No listing PR to awesome-dsh-plugin has been opened yet; its gate requires the repository to be at least one day old (eligible after 2026-12-18T07:24:03+08:00).",
+      "The dsh.so online scan/submission has not been run yet.",
+      "No npm package has been published yet; GitHub Release tarball is the install source for v1.0.0."
+    ]
+  }
+}

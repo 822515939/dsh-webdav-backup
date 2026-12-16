@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+!submission/release/dsh-webdav-backup-1.0.0.tgz
+*.log
+.DS_Store
+.env
+.env.*
+.dsh-webdav-demo/
+webdav-backup/
+dsh-webdav-backup.json
+.credentials.yaml
